@@ -27,33 +27,32 @@ Erledige den Auftrag in der passenden Fachwerk GPE-Instanz und prüfe das Ergebn
 
 ## Projektkontext und State
 
-Bei einem ausdrücklichen Projekt- oder Teilprojektauftrag:
+Bei einem ausdrücklichen Projektauftrag (einschließlich Child-Projekten):
 
-- Bestimme Instanz und Ziel aus dem Auftrag. Nutze bei fehlender ID die
-  beschriebenen `projects.projects.list`- oder `projects.subprojects.list`-Tools;
+- Bestimme Instanz und Projekt-ID aus dem Auftrag. Nutze bei fehlender ID
+  `projects.projects.list` (optional mit `parentProjectId` für Child-Projekte);
   kläre ein mehrdeutiges Ziel, bevor du es bearbeitest.
-- Lies den Projektkontext über `projects.projects.get` mit `{"id": "<project-id>"}`
-  aus `project`, `projectType` und `subprojects`: Auftrag, State samt
-  `stateRevision`, Projektart, direkte PL in `head` und `pause`.
-  Bei einem Teilprojekt beginne mit `projects.subprojects.get` und dessen
-  ID: Auftrag, Ergebnis, State samt Revision, direkte TP in `head` und
-  `stages`, die Etappen in ihrer Reihenfolge mit abgeleitetem `status` und
-  ihren Arbeitsschritten (`steps`: Bearbeiter, Stand, Kriterien, Ergebnis,
-  Nachweise, frühere Abschlüsse). Etappen und Arbeitsschritte bearbeitest du
-  mit `projects.stages.*` und `projects.steps.*`.
-  Öffne sein Projekt über `projectId` und prüfe diesen Bezug gegen das
-  beauftragte Projekt; nutze dessen Projektart und Pause als Kontext.
+- Lies den Projektkontext über `projects.projects.get` mit `{"id": "<project-id>"}`:
+  Auftrag, optionales `parentProjectId`, `projectType`, `startValues`, `state` samt
+  `stateRevision`, `head`, `pause`, direkte Etappen (`stages`), optionale
+  `childProjects` und `conversationId`. Bei einem Child-Projekt öffne zusätzlich
+  sein Parent-Projekt über `parentProjectId`, um dessen Projektart und Pause als
+  Kontext zu prüfen.
+- Etappen, Projektaufgaben und Projektpunkte liest und bearbeitest du mit
+  `projects.stages.*` (`read`, `manage`), `projects.tasks.*` (`read`, `manage`)
+  und `projects.items.*` (`read`, `manage`) — etwa Kriterien, `criterionStates`,
+  Nachweise (`proofs`) und offene `decide`/`todo`/`notice`-Punkte.
 - `head.client`, `head.session` und `head.computer` können `null` sein und
   bleiben dann unbekannt. Erfinde keine Session-ID. Kontext und native
   Client-Identity verleihen keine Rechte; die bestehenden Source-Gates gelten.
-- Schreibe nur beauftragte State-Änderungen am jeweiligen Ziel über
-  `projects.projects.write_state` oder `projects.subprojects.write_state` mit
-  `{"id": "<ziel-id>", "expectedRevision": <gelesene stateRevision>, "sections": {...}}`.
+- Schreibe nur beauftragte State-Änderungen am Projekt über
+  `projects.projects.write_state` mit
+  `{"id": "<project-id>", "expectedRevision": <gelesene stateRevision>, "sections": {...}}`.
   Lies die aktuellen Abschnitte vor dem Write: Jeder genannte Abschnitt wird
   vollständig ersetzt. Bewahre darin alle nicht beauftragten Inhalte und sende
-  nur zu ändernde Abschnitte. Prüfe die Antwort (`project` oder `subproject`
-  und `event`) und lies State samt Revision über das jeweilige Get-Tool zurück.
-  Bei `projects_state_revision_changed` lies das Ziel erneut und gleiche die
+  nur zu ändernde Abschnitte. Prüfe die Antwort (`project` und `event`) und
+  lies State samt Revision über `projects.projects.get` zurück.
+  Bei `projects_state_revision_changed` lies das Projekt erneut und gleiche die
   Änderung mit dem aktuellen State ab; überschreibe ihn nicht blind.
 - Read und State-Write sind weder Claim noch Safe-Pause. Leite aus `head`,
   `pause` oder einem State-Write keine Übernahme oder bestätigte Pause ab.
