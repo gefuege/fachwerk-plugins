@@ -27,10 +27,13 @@ Fachwerk GPE werden. Ohne diesen Befehl sendet das Plugin nichts an Fachwerk GPE
   Beiträge, die du in Fachwerk GPE schreibst, kommen am Turn-Ende zurück; schreibst
   du dort, während die Session ruht, weckt der Beitrag sie.
 - Über dem Prompt steht „Fachwerk GPE verbunden“ mit der Stufe der Session. Die
-  Stufe bestimmt Modell und Denkstufe nach der Tabelle in `hooks/stufen.ts`.
-- `/fachwerk-gpe-uebernehmen <gespräch> [instanz]` übernimmt ein Gespräch, das
-  gerade ein anderer Client führt, in diese Session; der andere Client sendet
-  danach nichts mehr.
+  Stufe bestimmt Modell und Denkstufe jedes Schritts nach der Tabelle in
+  `hooks/stufen.ts`.
+- `/fachwerk-gpe-uebernehmen <gespräch> [instanz]` übernimmt ein Gespräch — auch
+  ein steuerbares Projektgespräch (`conversationId` aus `projects.projects.get`,
+  `projects.stages.read` oder `projects.tasks.read`) —
+  das gerade ein anderer Client führt, in diese Session; der andere Client
+  sendet danach nichts mehr.
 - Stellst du die Stufe in Fachwerk GPE um, gilt sie in der Session ab der nächsten
   Antwort.
 - `/fachwerk-gpe-trennen` trennt die Session. Übernimmst du sie in Fachwerk GPE, meldet
