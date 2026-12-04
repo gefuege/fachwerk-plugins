@@ -59,11 +59,11 @@ Bei einem ausdrücklichen Projektauftrag (oder Child-Projekt über `parentProjec
   laufenden Projekt-Turn über `projects.conversations.send` aus.
 - Schreibe beauftragte State-Änderungen über `projects.projects.write_state`
   mit `{"id": "<project-id>", "expectedRevision": <gelesene stateRevision>, "sections": {...}}`.
-  Lies die aktuellen Abschnitte vorher: Jeder genannte Abschnitt wird
-  vollständig ersetzt. Bewahre darin alle nicht beauftragten Inhalte und
-  sende nur zu ändernde Abschnitte. Prüfe die Antwort und lies State samt
-  Revision zurück; bei `projects_state_revision_changed` erneut lesen und
-  sauber abgleichen, nie blind überschreiben.
+  Lies die aktuellen Abschnitte vorher mit `projects.projects.get` (`includeState: true`):
+  Jeder genannte Abschnitt wird vollständig ersetzt. Bewahre darin alle nicht
+  beauftragten Inhalte und sende nur zu ändernde Abschnitte. Prüfe die Antwort
+  (`stateRevision`, `writtenSections`); bei `projects_state_revision_changed`
+  erneut lesen und sauber abgleichen, nie blind überschreiben.
 
 ## Aufgaben erstellen und führen
 

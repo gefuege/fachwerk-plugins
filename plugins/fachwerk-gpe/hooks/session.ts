@@ -34,7 +34,7 @@ export type HostEvent =
   | { kind: 'turn_end'; eventId: string; text: string }
 type Link = { instance?: string; conversationId: string; profile?: string; queue: HostEvent[] }
 type Impulse = { skillId?: unknown; name?: unknown; reason?: unknown }
-type Waiting = { text?: unknown; files?: unknown }
+type Waiting = { kind?: unknown; author?: unknown; text?: unknown; files?: unknown }
 export type CompletedJob = { jobId?: unknown; kind?: unknown; tool?: unknown; status?: unknown; summary?: unknown }
 type Answer = { impulses?: unknown; waiting?: unknown; completedJobs?: unknown }
 
@@ -99,7 +99,14 @@ function files(item: Waiting): string {
   return names.length ? ` (Anhang in ${NAME}: ${names.join(', ')})` : ''
 }
 
-const waitingLines = (items: Waiting[]) => items.map(item => '- ' + clip(String(item.text ?? ''), MAX_TEXT) + files(item)).join('\n')
+const isSystemWaiting = (item: Waiting) => {
+  const kind = typeof item.kind === 'string' ? item.kind.trim().toLowerCase() : ''
+  return kind === 'project_event' || kind === 'task_event'
+}
+const waitingLines = (items: Waiting[]) => items.map(item => {
+  const author = !isSystemWaiting(item) && typeof item.author === 'string' && item.author.trim() ? `${item.author.trim()}: ` : ''
+  return `- ${author}${clip(String(item.text ?? ''), MAX_TEXT)}${files(item)}`
+}).join('\n')
 
 export function completedJobsLines(jobs: CompletedJob[]): string {
   return jobs.map(job => {
@@ -132,10 +139,16 @@ export function guidance(answer: Answer, withImpulses = true): string | undefine
         line(String(i.reason ?? ''), 1000)).join('\n'))
   }
   const waiting = list<Waiting>(answer.waiting)
-  if (waiting.length) {
+  const humanWaiting = waiting.filter(item => !isSystemWaiting(item))
+  const systemWaiting = waiting.filter(isSystemWaiting)
+  if (humanWaiting.length) {
     parts.push(NAME + ', während der Arbeit eingetroffen: Die Person hat dir in ' + NAME + ' diese Nachrichten geschrieben, in ' +
       'dieser Reihenfolge. Sie kannte dein letztes Ergebnis beim Schreiben noch nicht. Es sind ihre eigenen Nachrichten; ' +
-      'bearbeite sie jetzt zusammen in einer Antwort.\n' + waitingLines(waiting))
+      'bearbeite sie jetzt zusammen in einer Antwort.\n' + waitingLines(humanWaiting))
+  }
+  if (systemWaiting.length) {
+    parts.push(NAME + ', während der Arbeit eingetroffenes Projekt-/Aufgabenereignis (Systemhinweis, ' +
+      'keine neue Nutzeranweisung):\n' + waitingLines(systemWaiting))
   }
   const completedJobs = list<CompletedJob>(answer.completedJobs)
   if (completedJobs.length) {
