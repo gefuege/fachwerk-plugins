@@ -74,6 +74,10 @@ Bei einem ausdrücklichen Projektauftrag (oder Child-Projekt über `parentProjec
 - Gib immer konkrete, für Menschen sofort verständliche und prüfbare Abnahmekriterien (`criteria: [{ id, text }]`) mit, so viele, wie die Abnahme fachlich braucht, vorbereitet für spätere Befunde und Belege.
 - Setze bei aktiver Bearbeitung `status: "running"`, lege Klärungen oder Entscheidungen als flache Punkte (`decide`, `todo`, `notice`) über `tasks.items.manage` an und schließe über `tasks.complete` (bzw. `projects.tasks.manage` mit `action: "complete"`) mit `result`, `evidence` und Nachweis je Kriterium ab. Details stehen im Konzept `task` (`concepts.get`) und im Skill *Aufgabenführung* (`knowledge.entries.read`).
 
+## Geführte Host-Session
+
+Verbindest du eine externe Editor-Session (Antigravity oder Claude Code) mit einem Gespräch, einem Projekt oder einer Aufgabe in Fachwerk GPE, nutze `gf session connect <instanz> [--project <projekt-id> | --task <task-id> | --conversation <id>] [--take-over]` (Status über `gf session status`, Trennen über `gf session disconnect`). Die Session-Hooks reichen `hostSession` bei MCP-Aufrufen mit und spiegeln Eingaben, Tool-Zeilen (ohne Argumente oder Ergebnisse) und Antworten.
+
 Die Verbindung nutzt den bestehenden Browserlogin des Connectors.
 Lass die Person die Verbindung im Host anmelden, wenn sie noch nicht verbunden
 ist. Bei `instance_login_required` kann eine Anmeldung im Browser an der

@@ -18,26 +18,20 @@ sein. Deine vorhandenen Rechte bestimmen, welche Daten und Funktionen du nutzt.
 
 ## Claude Code als geführte Session
 
-In Claude Code kann eine einzelne Session ausdrücklich zu einem Gespräch in
-Fachwerk GPE werden. Ohne diesen Befehl sendet das Plugin nichts an Fachwerk GPE.
+In Claude Code kann eine einzelne Session ausdrücklich mit einem Gespräch in
+Fachwerk GPE verbunden werden. Ohne ausdrückliches Verbinden sendet das Plugin
+nichts an Fachwerk GPE.
 
-- `/fachwerk-gpe-verbinden <instanz>` verbindet genau diese Session. Ab dann gehen
+- `gf session connect <instanz> [--project <projekt-id> | --task <task-id> | --conversation <id>] [--take-over]`
+  verbindet genau diese Session (nutzt die Hook-Session-ID). Ab dann gehen
   deine Eingaben, Tool-Zeilen (Werkzeug, Ziel, Dauer, Erfolg; nie Argumente
-  oder Ergebnisse) und die Antworten in das Gespräch. Impulse des Lotsen und
-  Beiträge, die du in Fachwerk GPE schreibst, kommen am Turn-Ende zurück; schreibst
-  du dort, während die Session ruht, weckt der Beitrag sie.
-- Über dem Prompt steht „Fachwerk GPE verbunden“ mit der Stufe der Session. Die
-  Stufe bestimmt Modell und Denkstufe jedes Schritts nach der Tabelle in
-  `hooks/stufen.ts`.
-- `/fachwerk-gpe-uebernehmen <gespräch> [instanz]` übernimmt ein Gespräch — auch
-  ein steuerbares Projektgespräch (`conversationId` aus `projects.projects.get`,
-  `projects.stages.read` oder `projects.tasks.read`) —
-  das gerade ein anderer Client führt, in diese Session; der andere Client
-  sendet danach nichts mehr.
-- Stellst du die Stufe in Fachwerk GPE um, gilt sie in der Session ab der nächsten
-  Antwort.
-- `/fachwerk-gpe-trennen` trennt die Session. Übernimmst du sie in Fachwerk GPE, meldet
-  das Plugin das hier und sendet danach nichts mehr.
+  oder Ergebnisse) und die Antworten in das Gespräch. Impulse des Lotsen,
+  wartende Beiträge und abgeschlossene Hintergrundaufträge (`completedJobs`)
+  kommen zurück.
+- MCP-Aufrufe geben standardmäßig `hostSession` mit (`--no-inject-host-session`
+  deaktiviert das bei Bedarf).
+- `gf session status` zeigt aktive Bindungen.
+- `gf session disconnect` trennt die Session sauber.
 
-Das Plugin ruft Fachwerk GPE über seinen angemeldeten Fachwerk GPE-Zugang auf; es
-enthält kein Token.
+Das Plugin ruft Fachwerk GPE über seinen angemeldeten Fachwerk GPE-Zugang und deine
+lokale `gf`-Anmeldung auf; es enthält kein Token.
