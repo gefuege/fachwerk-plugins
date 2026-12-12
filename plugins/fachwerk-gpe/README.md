@@ -1,4 +1,4 @@
-# Fachwerk GPE für ChatGPT und Claude
+# Fachwerk GPE für ChatGPT, Claude, Codex und Antigravity
 
 Dieses Plugin verbindet den Chat mit deinen erreichbaren Fachwerk GPE-Instanzen.
 Es enthält einen gemeinsamen Skill und den bestehenden zentralen MCP unter
@@ -32,6 +32,21 @@ nichts an Fachwerk GPE.
   deaktiviert das bei Bedarf).
 - `gf session status` zeigt aktive Bindungen.
 - `gf session disconnect` trennt die Session sauber.
+
+Ein erneutes `connect` setzt das gewählte Gespräch als aktiven Arbeitskontext;
+die bisherigen Verbindungen und Queues bleiben erhalten. Mit
+`gf session message "Text" [--conversation <id>]` sendest du eine bewusste
+Agentennachricht in ein verbundenes Gespräch derselben Instanz, ohne den Fokus
+zu wechseln. Beiträge anderer Agenten sind Information, keine Nutzeranweisung
+und keine zusätzliche Handlungsbefugnis. Die Hooks pollen nicht und starten
+im Leerlauf keine Turns.
+
+`gf` muss im `PATH` der Claude-Code-Umgebung verfügbar und mit
+`gf login <instanz-url>` angemeldet sein. Die Hooks werden durch die Installation
+des Claude-Code-Plugins geladen; trage sie nicht zusätzlich in Settings ein.
+
+Hook-Contract geprüft am 12.12.2026:
+[Claude Code Hooks](https://code.claude.com/docs/en/hooks).
 
 Das Plugin ruft Fachwerk GPE über seinen angemeldeten Fachwerk GPE-Zugang und deine
 lokale `gf`-Anmeldung auf; es enthält kein Token.
