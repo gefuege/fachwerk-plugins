@@ -2,7 +2,7 @@
 
 Dieses Plugin verbindet den Chat mit deinen erreichbaren Fachwerk GPE-Instanzen.
 Es enthält einen gemeinsamen Skill und den bestehenden zentralen MCP unter
-`https://mcp.fachwerk.tech/mcp`. Die Anmeldung erfolgt im Browser über den
+`https://mcp.w52.eu/mcp`. Die Anmeldung erfolgt im Browser über den
 bestehenden OAuth-Flow einschließlich DCR und PKCE. Das Plugin enthält keine Zugangsdaten und vergibt keine zusätzlichen Rechte.
 
 Installiere das zu deinem Client passende ZIP über dessen Plugin-Installation.

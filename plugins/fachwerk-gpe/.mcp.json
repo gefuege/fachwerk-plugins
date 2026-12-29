@@ -2,7 +2,7 @@
   "mcpServers": {
     "fachwerk-gpe": {
       "type": "http",
-      "url": "https://mcp.fachwerk.tech/mcp"
+      "url": "https://mcp.w52.eu/mcp"
     }
   }
 }
