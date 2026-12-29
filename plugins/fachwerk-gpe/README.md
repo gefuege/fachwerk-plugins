@@ -22,7 +22,7 @@ In Claude Code kann eine einzelne Session ausdrücklich mit einem Gespräch in
 Fachwerk GPE verbunden werden. Ohne ausdrückliches Verbinden sendet das Plugin
 nichts an Fachwerk GPE.
 
-- `gf session connect <instanz> [--project <projekt-id> | --task <task-id> | --conversation <id>] [--take-over]`
+- `gf session connect <instanz> [--task <task-id> | --conversation <id>] [--take-over]`
   verbindet genau diese Session (nutzt die Hook-Session-ID). Ab dann gehen
   deine Eingaben, Tool-Zeilen (Werkzeug, Ziel, Dauer, Erfolg; nie Argumente
   oder Ergebnisse) und die Antworten in das Gespräch. Impulse des Lotsen,
